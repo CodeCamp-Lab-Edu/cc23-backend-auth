@@ -1,0 +1,13 @@
+@BASE_URL = http://localhost:3000
+
+### GET Welcome
+GET {{BASE_URL}}
+
+### POST Register
+POST {{BASE_URL}}/register
+Content-Type: application/json
+
+{
+    "email": "john@gmail.com",
+    "password": "123456"
+}
