@@ -1,10 +1,33 @@
-import { createUser } from "../services/auth.service.js"
+import createError from "http-errors";
+import {
+  createUser,
+  findUserByEmail,
+  verifyUser,
+} from "../services/auth.service.js";
 
 export async function register(req, res) {
-    const { email, password } = req.body
-    const user = await createUser(email, password)
-    res.status(201).json({
-        id: user.id,
-        email: user.email
-    })
+  const { email, password } = req.body;
+
+  //เช็ค email ซ้ำ
+  const existingUser = await findUserByEmail(email);
+  if (existingUser) {
+    throw createError(409, "Email is already registered");
+  }
+
+  const user = await createUser(email, password);
+  res.status(201).json({
+    id: user.id,
+    email: user.email,
+  });
+}
+
+export async function login(req, res) {
+  const { email, password } = req.body;
+  const user = await verifyUser(email, password);
+  // เช็คว่า มี user คนนี้ไหม
+  if (!user) {
+    throw createError(401, "Invalid credentails");
+  }
+
+  res.json({ success: true });
 }
