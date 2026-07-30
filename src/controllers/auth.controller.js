@@ -4,6 +4,7 @@ import {
   findUserByEmail,
   verifyUser,
 } from "../services/auth.service.js";
+import { generateToken } from "../utils/jwt.js";
 
 export async function register(req, res) {
   const { email, password } = req.body;
@@ -29,5 +30,8 @@ export async function login(req, res) {
     throw createError(401, "Invalid credentails");
   }
 
-  res.json({ success: true });
+  //สร้าง token คืนกลับไปให้
+  const accessToken = generateToken(user.id);
+
+  res.json({ accessToken });
 }
