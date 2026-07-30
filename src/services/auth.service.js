@@ -18,13 +18,18 @@ export async function findUserByEmail(email) {
     where: { email },
   });
 
-  return user
+  return user;
 }
 
 export async function verifyUser(email, password) {
-    const user = await findUserByEmail(email)
-    if(!user) return null
+  const user = await findUserByEmail(email);
+  if (!user) return null;
 
-    const isMatch = await argon2.verify(user.password, password)
-    return isMatch ? user : null
+  const isMatch = await argon2.verify(user.password, password);
+  return isMatch ? user : null;
+}
+
+export async function findUserById(id) {
+  const user = await prisma.user.findUnique({ where: { id } });
+  return user
 }
